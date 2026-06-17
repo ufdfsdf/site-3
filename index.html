@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MULLION STUDIO LTD | Modern Design-Build & Construction</title>
+    <meta name="description" content="Premier residential and nonresidential building construction, design, and specialty trade contracting in London, UK.">
+    <style>
+        /* DESIGN SYSTEM: MODERN CONSTRUCTION & BLUEPRINT TECH */
+        :root {
+            --bg-concrete: #F4F5F7;     /* Light Concrete */
+            --bg-surface: #FFFFFF;      /* White */
+            --blueprint-navy: #0F172A;  /* Deep Blueprint Navy */
+            --blueprint-blue: #1E3A8A;  /* Tech Blue */
+            --safety-orange: #F97316;   /* Construction Orange */
+            --text-main: #1F2937;       /* Dark Slate */
+            --text-muted: #6B7280;      /* Slate Gray */
+            --border-light: #E5E7EB;
+            
+            --font-display: 'Montserrat', 'Helvetica Neue', sans-serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background-color: var(--bg-concrete);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Blueprint Grid Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(rgba(30, 58, 138, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 58, 138, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid var(--safety-orange);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--blueprint-navy);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Abstract Building/Studio Icon */
+        .logo-icon {
+            width: 28px; height: 32px;
+            background: var(--blueprint-navy);
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 4px;
+        }
+        .logo-icon::after {
+            content: '';
+            width: 10px; height: 18px;
+            background: var(--safety-orange);
+        }
+
+        .nav-links { display: flex; gap: 30px; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;}
+        .nav-links a { text-decoration: none; color: var(--text-muted); transition: color 0.3s; }
+        .nav-links a:hover { color: var(--safety-orange); }
+
+        .btn-nav {
+            background: var(--blueprint-navy);
+            color: #FFFFFF !important;
+            padding: 10px 24px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .btn-nav:hover { background: var(--safety-orange); color: #FFFFFF !important; }
+
+        /* --- HERO SECTION --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 5% 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--safety-orange);
+            padding: 8px 16px;
+            border-left: 4px solid var(--safety-orange);
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            font-weight: 900;
+            margin-bottom: 25px;
+            color: var(--blueprint-navy);
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 550px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--safety-orange);
+            color: #FFFFFF;
+            padding: 18px 40px;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: var(--blueprint-navy);
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.4);
+        }
+
+        /* Abstract Construction Graphic */
+        .hero-graphic {
+            position: relative;
+            height: 500px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+            gap: 20px;
+            overflow: hidden;
+        }
+
+        .hero-graphic::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(30, 58, 138, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 58, 138, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .building-block {
+            background: var(--blueprint-navy);
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+        .building-block:nth-child(1) { height: 40%; background: var(--text-muted); opacity: 0.3; }
+        .building-block:nth-child(2) { height: 80%; border-top: 6px solid var(--safety-orange); }
+        .building-block:nth-child(3) { height: 60%; background: var(--blueprint-blue); }
+
+        /* --- OPERATIONS GRID --- */
+        .section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            color: var(--blueprint-navy);
+            font-weight: 900;
+            text-transform: uppercase;
+            border-left: 6px solid var(--safety-orange);
+            padding-left: 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            padding: 40px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .service-card::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 4px;
+            background: var(--safety-orange); transition: width 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(15, 23, 42, 0.08);
+        }
+        .service-card:hover::after { width: 100%; }
+
+        .card-icon {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            color: var(--safety-orange);
+            margin-bottom: 25px;
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.1);
+            padding: 12px;
+            border-radius: 4px;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--blueprint-navy);
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* --- APP PROMO (CRITICAL FOR GOOGLE PLAY CONSOLE) --- */
+        .app-promo {
+            background: var(--blueprint-navy);
+            border-radius: 24px;
+            padding: 80px 5%;
+            margin: 60px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            color: #FFFFFF;
+            box-shadow: 0 25px 50px rgba(15, 23, 42, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-promo::after {
+            content: '';
+            position: absolute;
+            right: -5%; bottom: -10%;
+            width: 400px; height: 400px;
+            border: 2px dashed rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .app-text h2 {
+            font-family: var(--font-display);
+            font-size: 3.2rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        .app-list { list-style: none; margin: 30px 0; }
+        .app-list li {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            color: #D1D5DB;
+        }
+        .app-list li::before {
+            content: '■';
+            color: var(--safety-orange);
+            font-size: 1.2rem;
+        }
+
+        /* Mobile Device Mockup for Construction Management App */
+        .mockup-phone {
+            width: 100%;
+            max-width: 320px;
+            height: 600px;
+            margin: 0 auto;
+            background: var(--bg-concrete);
+            border: 12px solid #000;
+            border-radius: 35px;
+            padding: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            z-index: 2;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 100px; height: 25px;
+            background: #000;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
+
+        .ui-screen {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding-top: 30px;
+        }
+
+        .ui-header {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--blueprint-navy);
+            font-weight: 900;
+            text-align: center;
+            border-bottom: 2px solid var(--border-light);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .ui-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .ui-card-title { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 5px; }
+        .ui-card-val { font-size: 1.1rem; font-weight: 800; color: var(--blueprint-navy); margin-bottom: 10px;}
+        
+        .progress-bar { width: 100%; height: 6px; background: var(--border-light); border-radius: 3px; }
+        .progress-fill { width: 65%; height: 100%; background: var(--safety-orange); border-radius: 3px; }
+
+        .ui-btn {
+            margin-top: auto;
+            background: var(--blueprint-navy);
+            color: #FFF;
+            text-align: center;
+            padding: 15px;
+            font-family: var(--font-display);
+            font-weight: 800;
+            text-transform: uppercase;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        /* --- VERIFICATION REGISTRY (EXACT D&B MATCH) --- */
+        .registry-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+        }
+
+        .data-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border-left: 6px solid var(--blueprint-navy);
+        }
+
+        .data-row {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border-light);
+        }
+        .data-row:last-child { border: none; margin: 0; padding: 0; }
+
+        .data-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--safety-orange);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .data-value {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 16px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            font-family: var(--font-body);
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--blueprint-blue);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #0A0F1C;
+            border-top: 4px solid var(--safety-orange);
+            padding: 80px 5% 40px;
+            margin-top: 80px;
+            color: #FFFFFF;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            color: var(--safety-orange);
+            font-family: var(--font-display);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a {
+            color: #9CA3AF;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: #FFFFFF; }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #6B7280;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 992px) {
+            .hero-grid, .app-promo, .registry-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hero-graphic { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon"></div>
+            MULLION STUDIO
+        </div>
+        <div class="nav-links">
+            <a href="#construction">Build Services</a>
+            <a href="#app">SiteConnect App</a>
+            <a href="#registry">Corporate Data</a>
+            <a href="#contact" class="btn-nav">Client Portal</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div class="hero-grid">
+            <div>
+                <div class="hero-tag">Design-Build & Contracting</div>
+                <h1>Building the Future.<br>Digitally Connected.</h1>
+                <p>MULLION STUDIO LTD is a premier design-build and construction firm in London, specializing in cutting-edge residential and commercial developments.</p>
+                <a href="#app" class="btn-primary">Explore Project Portal</a>
+            </div>
+            
+            <!-- Abstract Architecture Graphic -->
+            <div class="hero-graphic">
+                <div class="building-block"></div>
+                <div class="building-block"></div>
+                <div class="building-block"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CORPORATE SERVICES (D&B ALIGNED) -->
+    <section id="construction" class="section">
+        <div class="section-header">
+            <h2>Construction Sectors</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="card-icon">[COM_BLD]</div>
+                <h3>Nonresidential Construction</h3>
+                <p>Expert execution of Nonresidential Building Construction, delivering commercial, industrial, and institutional architecture projects on schedule.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">[RES_DEV]</div>
+                <h3>Residential Development</h3>
+                <p>Providing end-to-end Residential Building Construction services, creating modern, sustainable living spaces and multi-family residential complexes.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">[SPEC_EQP]</div>
+                <h3>Specialty Trades & Equipment</h3>
+                <p>Acting as specialized Building Equipment Contractors and Other Specialty Trade Contractors to ensure top-tier mechanical and structural installations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- B2B APP PROMO (CRUCIAL FOR GOOGLE PLAY CONSOLE) -->
+    <section id="app" class="section" style="padding-top: 0;">
+        <div class="app-promo">
+            <div class="app-text">
+                <div class="hero-tag" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.2);">Google Play Developer Entity</div>
+                <h2>Mullion SiteConnect App</h2>
+                <p style="font-size: 1.15rem; color: #fff; margin-bottom: 15px; font-weight: 600;">
+                    To provide absolute transparency and seamless project management, <strong>MULLION STUDIO LTD deploys the proprietary SiteConnect mobile application.</strong>
+                </p>
+                <p style="color: #cbd5e1; line-height: 1.7;">
+                    Our app is designed for our clients, architects, and specialty trade contractors. It allows real-time monitoring of nonresidential and residential construction progress, equipment installation tracking, and secure approval of digital blueprints directly from Android devices.
+                </p>
+                
+                <ul class="app-list">
+                    <li>Real-time visual updates and timeline tracking for construction sites.</li>
+                    <li>Secure digital blueprint viewing and client approval workflows.</li>
+                    <li>Equipment contractor scheduling and milestone verification.</li>
+                    <li>Direct communication channels with site managers and architects.</li>
+                </ul>
+            </div>
+            
+            <!-- CSS Phone Mockup -->
+            <div class="mockup-phone">
+                <div class="phone-notch"></div>
+                <div class="ui-screen">
+                    <div class="ui-header">SITE_CONNECT</div>
+                    
+                    <div class="ui-card" style="border-color: var(--safety-orange);">
+                        <div class="ui-card-title">ACTIVE PROJECT</div>
+                        <div class="ui-card-val">Victoria Commercial Hub</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Phase: Building Equipment Installation</div>
+                    </div>
+
+                    <div class="ui-card">
+                        <div class="ui-card-title">PROJECT TIMELINE</div>
+                        <div style="font-weight: 700; color: var(--text-main); margin-bottom: 8px;">65% Completed</div>
+                        <div class="progress-bar"><div class="progress-fill"></div></div>
+                    </div>
+
+                    <div class="ui-card">
+                        <div class="ui-card-title">ACTION REQUIRED</div>
+                        <div style="font-weight: 600; color: var(--text-main); font-size: 0.9rem;">Approve HVAC Blueprints</div>
+                    </div>
+
+                    <div class="ui-btn">Review Documents</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VERIFICATION REGISTRY (EXACT D&B MATCH WITH CITATIONS) -->
+    <section id="registry" class="section">
+        <div class="section-header">
+            <h2>Corporate Database Registry</h2>
+        </div>
+        <div class="registry-grid">
+            
+            <!-- D&B Verified Data -->
+            <div class="data-panel">
+                <div class="data-row">
+                    <span class="data-label">Legal Entity Name</span>
+                    <span class="data-value">MULLION STUDIO LTD</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Key Principal</span>
+                    <span class="data-value">Aleksander Sepiak</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Industry Classification Profile</span>
+                    <span class="data-value" style="font-size: 0.95rem; line-height: 1.6;">
+                        • Nonresidential Building Construction<br>
+                        • Residential Building Construction<br>
+                        • Building Equipment Contractors<br>
+                        • Other Specialty Trade Contractors<br>
+                        • Nonresidential construction, nec
+                    </span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Registered Headquarters Address</span>
+                    <span class="data-value" style="font-size: 0.95rem;">
+                        203 Kilburn High Road LONDON<br>
+                        NW6 7HY United Kingdom
+                    </span>
+                </div>
+                <div class="data-row" style="border: none;">
+                    <span class="data-label">Official Support Endpoint</span>
+                    <span class="data-value" style="color: var(--blueprint-blue);">info@mullionstudio.cloud</span>
+                </div>
+            </div>
+
+            <!-- Inquiries Form -->
+            <div id="contact">
+                <h3 style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 20px; text-transform: uppercase; color: var(--blueprint-navy);">Project Inquiries</h3>
+                <p style="color: var(--text-muted); margin-bottom: 30px;">Contact our design-build team to discuss residential or commercial construction projects, or request app access credentials for SiteConnect.</p>
+                
+                <form onsubmit="event.preventDefault();">
+                    <input type="text" placeholder="Client Name / Organization" required>
+                    <input type="email" placeholder="Business Email Address" required>
+                    <textarea placeholder="Describe your construction project requirements or technical support issue..." rows="5" required></textarea>
+                    <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer;">Submit Transmission</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color: #fff; margin-bottom: 20px;">
+                    <div class="logo-icon" style="background: #fff;"></div>
+                    MULLION STUDIO
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Modernizing nonresidential and residential building construction through integrated technology and design in the UK.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Digital Platforms</h4>
+                <ul>
+                    <li><a href="#">Google Play Publisher Status</a></li>
+                    <li><a href="#">Report App Sync Issue</a></li>
+                    <li><a href="#" style="color: #fff; font-weight: bold;">Request Account & Data Deletion</a></li>
+                    <li><a href="#">App Permissions Guide</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Legal & Compliance</h4>
+                <ul>
+                    <li><a href="#">Construction Contracting Terms</a></li>
+                    <li><a href="#">Health & Safety Standards</a></li>
+                    <li><a href="#">Privacy Policy (GDPR)</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 MULLION STUDIO LTD. Registered in the UK. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
